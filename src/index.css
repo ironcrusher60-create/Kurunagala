@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Noto Serif Sinhala", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #061428;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #133159;
+  --color-navy-700: #1E4475;
+
+  --color-sky-brand: #0284C7;
+  --color-sky-deep: #0369A1;
+  --color-sky-soft: #E0F2FE;
+  --color-mist: #F4F8FC;
+
+  --color-canopy-800: #14532D;
+  --color-canopy-700: #15803D;
+  --color-canopy-soft: #ECFDF5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.75rem;
+    color: #1E293B;
+    background-color: #FFFFFF;
+  }
+
+  html[lang="si"] body {
+    line-height: 1.78;
+    letter-spacing: 0.005em;
+  }
+
+  html[lang="si"] h1,
+  html[lang="si"] h2,
+  html[lang="si"] h3,
+  html[lang="si"] h4 {
+    line-height: 1.32;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284C7;
+    outline-offset: 2px;
+  }
+}
+
+/* Compositor-only hero entrance & scroll reveal transitions */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-base,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Leaflet map refinements */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #E8F1F8;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px -8px rgba(11, 31, 58, 0.22);
+  border: 1px solid #DCE6F2;
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 230px;
+}
+
+.leaflet-popup-content p {
+  margin: 0;
+}
+
+.leaflet-popup-content .kurunegala-popup-summary {
+  margin-top: 0.4rem;
+}
+
+.leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  color: #475569 !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 10px rgba(11, 31, 58, 0.12);
+}
+
+.leaflet-control-zoom a {
+  color: #0B1F3A !important;
+  border-color: #DCE6F2 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #F4F8FC !important;
+}
+
+.kurunegala-pin {
+  background: transparent;
+  border: none;
+}

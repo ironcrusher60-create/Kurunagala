@@ -1,0 +1,6 @@
+{
+  "name": "KURUNEGALA",
+  "description": "Discover history, explore nature, and experience Kurunegala, Sri Lanka — an independent bilingual city and tourism information portal for Wayamba's historic capital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
